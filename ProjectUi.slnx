@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Data/Data.csproj" />
+  <Project Path="ProjectUi/ProjectUi.csproj" />
+  <Project Path="StudentsRepository/StudentsRepository.csproj" />
+</Solution>
