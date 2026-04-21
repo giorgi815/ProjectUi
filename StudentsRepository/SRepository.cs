@@ -34,14 +34,14 @@ namespace StudentsRepository
 
             lock (_lock)
             {
-                var newId = _students.Any() ? _students.Max(x => x.Id) + 1 : 1;
-                newStudent.Id = newId;
+                var newId = _students.Any() ? _students.Max(x => x.RollNumber) + 1 : 1;
+                newStudent.RollNumber = newId;
                 _students.Add(newStudent);
             }
 
             await SaveData();
 
-            return newStudent.Id;
+            return newStudent.RollNumber;
 
 
         }
@@ -52,6 +52,7 @@ namespace StudentsRepository
             {
                 return _students.ToList();
             }
+
         }
 
         public Student GetRollNumber(int rollNumber)
@@ -64,9 +65,6 @@ namespace StudentsRepository
                 if (student == null)
                     throw new ArgumentException("Student not found");
 
-
-                _students.Add(student);
-
                 return student;
             }
         }
@@ -76,7 +74,7 @@ namespace StudentsRepository
 
             lock (_lock)
             {
-                var students = _students.FirstOrDefault(v => v.Id == student.Id);
+                var students = _students.FirstOrDefault(v => v.RollNumber == student.RollNumber);
                 if (students == null)
                     throw new Exception("Student not found");
                 students.Grade = student.Grade;
@@ -84,7 +82,7 @@ namespace StudentsRepository
 
             await SaveData();
 
-            return student.Id;
+            return student.RollNumber;
         }
 
 

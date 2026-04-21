@@ -1,5 +1,6 @@
 <Solution>
   <Project Path="Data/Data.csproj" />
   <Project Path="ProjectUi/ProjectUi.csproj" />
+  <Project Path="StudentService/StudentService.csproj" Id="f483a58a-8970-4c37-9941-9f4b6828612e" />
   <Project Path="StudentsRepository/StudentsRepository.csproj" />
 </Solution>

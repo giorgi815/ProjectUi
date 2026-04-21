@@ -1,5 +1,8 @@
-﻿using StudentsRepository;
+﻿using StudentService;
+using StudentService.Interface;
+using StudentsRepository;
 using StudentsRepository.Models;
+using StudentsRepository.Validation;
 
 namespace ProjectUi
 {
@@ -9,29 +12,63 @@ namespace ProjectUi
         {
             var filePath = @"C:\Users\gioch\source\repos\ProjectUi\Data\Data.json";
 
-            var repo = await SRepository.CreateAsync(filePath);
+            IStudentInterface service = new StudentService.StudentService(await SRepository.CreateAsync(filePath), new StudentsValidation());
 
-            //var students = repo.GetAllStudents();
-
-            //foreach (var student in students)
-            //{
-            //    Console.WriteLine($"ID:{student.Id},Name:{student.Name}Roll Number:{student.RollNumber},Grade:{student.Grade}");
-            //}
-
-            //var students = repo.GetRollNumber(102);
-
-            //Console.WriteLine($"{students.RollNumber},{students.Name},{students.Grade}");
-
-
-            var students = new Student
+            while (true)
             {
-                Id = 1,
-                Grade = 'A',
-                Name = "Name4",
-                RollNumber = 106
-            };
+                Console.WriteLine("\n1. Add\n2. View\n3. Search\n4. Update\n5. Exit");
+                Console.Write("Choose: ");
 
-            repo.AddStudent(students);
+                string choice = Console.ReadLine();
+
+                if (choice == "1")
+                {
+                    Console.Write("Name: ");
+                    string name = Console.ReadLine();
+
+                    Console.Write("Roll: ");
+                    int roll = int.Parse(Console.ReadLine());
+
+                    Console.Write("Grade: ");
+                    char grade = Console.ReadLine()[0];
+
+                    await service.AddStudent(new Student
+                    {
+                        Name = name,
+                        RollNumber = roll,
+                        Grade = grade
+                    });
+                }
+                else if (choice == "2")
+                {
+                    var students = service.GetAllStudents();
+
+                    foreach (var s in students)
+                        Console.WriteLine($"{s.Name} | {s.RollNumber} | {s.Grade}");
+                }
+                else if (choice == "3")
+                {
+                    Console.Write("Roll: ");
+                    int roll = int.Parse(Console.ReadLine());
+
+                    var s = service.GetStudentByRollNumber(roll);
+                    Console.WriteLine($"{s.Name} | {s.RollNumber} | {s.Grade}");
+                }
+                else if (choice == "4")
+                {
+                    Console.Write("Roll: ");
+                    int roll = int.Parse(Console.ReadLine());
+
+                    Console.Write("Grade: ");
+                    char grade = Console.ReadLine()[0];
+
+                    await service.UpdateGrade(roll, grade);
+                }
+                else if (choice == "5")
+                {
+                    return;
+                }
+            }
 
         }
     }
